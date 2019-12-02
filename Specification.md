@@ -50,6 +50,11 @@ Phases:
  8. Arriving at the market: Going inside
  9. Chilling inside after a long journey pt.2: Chilling a bit again before being ready for an other order.
 
+Exceptional cases:
+ 1. PackHorse dies during the task: 1 resource of horse lost. Carried resources were already accounted in the Marketplace code.
+ 2. Target building disappears (Nil or Destroyed): skip ahead to return phase.
+ 3. Market building disappears: kill the horse, same as 1. case.
+
 ## The Market - Transfer mode
 
 PackHorses (up to MAX_WARES_IN_HOUSE(=5)) can either be stored or work at the Market. They are trained from delivered horses. When Idle they must be inside the building. On a successful AttemptExchange in transfer mode they will start the Transfer task. Feeding is still undecided.
